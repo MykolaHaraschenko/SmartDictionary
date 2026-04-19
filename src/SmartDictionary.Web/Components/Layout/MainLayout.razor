@@ -1,0 +1,47 @@
+@inherits LayoutComponentBase
+
+
+<MudDialogProvider
+    FullWidth="true"
+    MaxWidth="MaxWidth.ExtraSmall"
+    CloseButton="true"
+    BackdropClick="false"
+    NoHeader="true"
+    Position="DialogPosition.Center"
+    CloseOnEscapeKey="true"
+    BackgroundClass="my-custom-class"/>
+
+<MudThemeProvider Theme="MyCustomTheme" />
+
+<div class="main-layout">
+    <main class="main-layout__content">
+        @Body
+    </main>
+</div>
+
+@* Needed for dialogs *@
+
+@code {
+    MudTheme MyCustomTheme = new MudTheme()
+    {
+        PaletteLight = new PaletteLight()
+        {
+            Primary = "#4f46e5",
+            Secondary = Colors.Green.Accent4,
+            AppbarBackground = Colors.Red.Default,
+
+        },
+        PaletteDark = new PaletteDark()
+        {
+            Primary = Colors.Blue.Lighten4
+        },
+
+        LayoutProperties = new LayoutProperties()
+        {
+            DrawerWidthLeft = "260px",
+            DrawerWidthRight = "300px"
+        }
+		
+    };
+
+}

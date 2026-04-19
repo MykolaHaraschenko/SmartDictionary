@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/SmartDictionary.Web/SmartDictionary.Web.csproj" />
+  </Folder>
+  <Folder Name="/src/SmartDictionary.Shared/">
+    <Project Path="src/SmartDictionary.Shared/SmartDictionary.Shared.csproj" />
+  </Folder>
+</Solution>

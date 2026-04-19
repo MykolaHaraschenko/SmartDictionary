@@ -1,0 +1,26 @@
+.reconnect-modal {
+    display: none;
+}
+
+.reconnect-modal__dialog {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    max-width: 320px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid rgba(210, 216, 238, 0.92);
+    background: #fff;
+    box-shadow: 0 14px 28px rgba(72, 84, 125, 0.14);
+}
+
+.reconnect-modal h2 {
+    margin: 0;
+    font-size: 1rem;
+}
+
+.reconnect-modal p {
+    margin: 6px 0 0;
+    color: #6f7a9b;
+    font-size: 0.9rem;
+}

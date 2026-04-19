@@ -1,0 +1,38 @@
+@using SmartDictionary.Shared.Enums
+
+<MudDialog>
+    <TitleContent>
+        Dialog Title
+    </TitleContent>
+    <DialogContent>
+        Dialog Content
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="Cancel">Cancel</MudButton>
+        <MudButton Color="Color.Primary" OnClick="Submit">OK</MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    [CascadingParameter]
+    private IMudDialogInstance MudDialog { get; set; }
+
+    private CreateDictionaryFormModel _model = new();
+
+    private void Submit() => MudDialog.Close(DialogResult.Ok(true));
+
+    private void Cancel() => MudDialog.Cancel();
+
+    private static IReadOnlyList<string> Languages { get; } =
+    [
+        "English",
+        "Ukrainian",
+        "Spanish",
+        "German",
+        "French",
+        "Japanese",
+        "Polish"
+    ];
+
+    private static IReadOnlyList<DictionaryVisibility> VisibilityOptions { get; } = Enum.GetValues<DictionaryVisibility>();
+}

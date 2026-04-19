@@ -1,0 +1,6 @@
+{
+    "dotnet.defaultSolution": "SmartDictionary.slnx",
+    "csharp.experimental.debug.hotReload": true,
+    "csharp.debug.hotReloadOnSave": true,
+    "csharp.debug.hotReloadVerbosity": "minimal"
+}

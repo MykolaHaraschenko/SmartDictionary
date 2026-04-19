@@ -1,0 +1,17 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "SmartDictionary.Web (dotnet watch)",
+            "type": "node-terminal",
+            "request": "launch",
+            "command": "dotnet watch --project \"${workspaceFolder}/src/SmartDictionary.Web/SmartDictionary.Web.csproj\" run --launch-profile http"
+        },
+        {
+            "name": "SmartDictionary.Web (debug)",
+            "type": "dotnet",
+            "request": "launch",
+            "projectPath": "${workspaceFolder}/src/SmartDictionary.Web/SmartDictionary.Web.csproj"
+        }
+    ]
+}

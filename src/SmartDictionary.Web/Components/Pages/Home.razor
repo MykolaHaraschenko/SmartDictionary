@@ -1,0 +1,148 @@
+﻿@rendermode InteractiveServer
+@page "/"
+@using MudBlazor.Utilities
+@using SmartDictionary.Shared.Enums
+@using SmartDictionary.Shared.Models.Dictionary
+@inject IDialogService DialogService
+
+<PageTitle>SmartDictionary</PageTitle>
+
+<MudDialogProvider></MudDialogProvider>
+
+<div class="home-page">
+	<header class="topbar">
+		<div class="shell topbar__inner">
+			<a class="brand" href="/" aria-label="SmartDictionary home">
+				<span>SmartDictionary</span>
+			</a>
+		</div>
+	</header>
+
+	<main>
+		<section class="hero section-block">
+			<div class="shell hero__grid">
+				<div class="hero__copy">
+					<div class="eyebrow eyebrow--accent">
+						<span class="eyebrow__icon">✣</span>
+						<span>Smart personal vocabulary workspace</span>
+					</div>
+
+					<h1>Створи власний словник, поповнюй його словами й одразу перетворюй на інструмент для навчання.</h1>
+
+					<p class="hero__lead">
+						SmartDictionary поєднує персональну бібліотеку словників і легкий продуктовий лендинг: створи нові словники,
+						імпортуй готові списки, додавай асоціації, переклади та приклади, а AI допоможе швидше наповнити картки
+						реальним вживанням.
+					</p>
+				</div>
+
+				<aside class="library-card" aria-label="Dictionary overview">
+					<h2>Почни з бібліотеки, не з порожнього екрану</h2>
+					<p>
+						Домашня сторінка одночасно показує продукт і дає доступ до реальних робочих дій: створити словник,
+						імпортувати список або відкрити вже існуючі набори слів.
+					</p>
+
+					<div class="library-actions">
+						<button type="button" class="mini-action-card mini-action-card--action" @onclick="OpenDialogAsync">
+							<MudIcon Icon="@Icons.Material.Filled.Add" Color="Color.Primary" />
+							<h4>New dictionary</h4>
+							<p>Створи окремий словник для теми, рівня або курсу.</p>
+						</button>
+
+						<article class="mini-action-card mini-action-card--action">
+							<MudIcon Icon="@Icons.Material.Filled.Upload" Color="Color.Primary" />
+							<h4>Import list</h4>
+							<p>Завантаж CSV, текстовий список або готовий словник.</p>
+						</article>
+					</div>
+
+					<div class="dictionary-list">
+                        <div class="library-card__header">
+                            <span class="eyebrow">Your dictionaries</span>
+							<a class="library-card__viewall" href="#">View all</a>
+                        </div>
+
+						@foreach (Dictionary dictionary in dictionaries)
+						{
+							<article class="dictionary-item">
+								<MudIcon Icon="@Icons.Material.Filled.StickyNote2" Color="Color.Primary" />
+								<div class="dictionary-item__body">
+									<div class="dictionary-item__row">
+										<h6>@dictionary.Name</h6>
+										<span class="dictionary-item__state">@dictionary.Metadata.Visibility</span>
+									</div>
+								</div>
+							</article>
+						}
+					</div>
+				</aside>
+			</div>
+		</section>
+	</main>
+</div>
+
+@code {
+	
+	private readonly List<Dictionary> dictionaries =
+	[
+		new()
+		{
+			Name = "Spanish speaking club",
+			Description = "Розмовна база для щотижневих зустрічей.",
+			Languages = new DictionaryLanguagePair
+			{
+				SourceLanguage = "Spanish",
+				TargetLanguage = "English"
+			},
+			Metadata = new DictionaryMetadata
+			{
+				Topic = "Conversation",
+				Visibility = DictionaryVisibility.Private,
+				Tags = ["speaking", "club"]
+			},
+		},
+		new()
+		{
+			Name = "Tech vocabulary",
+			Description = "Термінологія для продуктового та інженерного спілкування.",
+			Languages = new DictionaryLanguagePair
+			{
+				SourceLanguage = "English",
+				TargetLanguage = "Ukrainian"
+			},
+			Metadata = new DictionaryMetadata
+			{
+				Topic = "Product",
+				Visibility = DictionaryVisibility.Shared,
+				Tags = ["team", "product", "engineering"]
+			},
+		},
+		new()
+		{
+			Name = "Japanese N5 basics",
+			Description = "Стартовий словник для базової лексики.",
+			Languages = new DictionaryLanguagePair
+			{
+				SourceLanguage = "Japanese",
+				TargetLanguage = "English"
+			},
+			Metadata = new DictionaryMetadata
+			{
+				Topic = "Starter set",
+				Visibility = DictionaryVisibility.Private,
+				Tags = ["n5", "starter"]
+			},
+		}
+	];
+
+	private async Task OpenDialogAsync()
+    {
+		Console.WriteLine("Opening dialog...");
+        var options = new DialogOptions { BackgroundClass = "my-custom-class" };
+
+        await DialogService.ShowAsync<CreateDictionaryDialog>("Simple Dialog", options);
+    }
+}
+
+

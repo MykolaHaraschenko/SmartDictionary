@@ -1,0 +1,260 @@
+.home-page {
+    color: #182033;
+}
+
+.shell {
+    width: min(1320px, calc(100% - 48px));
+    margin: 0 auto;
+}
+
+.topbar {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    backdrop-filter: blur(14px);
+    background: rgba(248, 250, 255, 0.88);
+    border-bottom: 1px solid rgba(132, 147, 191, 0.18);
+}
+
+.topbar__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    min-height: 78px;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: #111827;
+    font-weight: 700;
+    font-size: 1.3rem;
+    letter-spacing: -0.03em;
+}
+
+.section-block {
+    padding: 48px 0;
+}
+
+.hero {
+    padding: 44px 0 40px;
+}
+
+.hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.2fr) minmax(340px, 0.92fr);
+    gap: 44px;
+    align-items: start;
+}
+
+.hero__copy {
+    padding-top: 16px;
+}
+
+.eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 36px;
+    padding: 0 14px;
+    border-radius: 999px;
+    background: rgba(234, 238, 255, 0.95);
+    color: #4150c7;
+    font-size: 0.88rem;
+    font-weight: 700;
+}
+
+.eyebrow--accent {
+    background: rgba(228, 244, 255, 0.96);
+    color: #2c5fce;
+}
+
+.eyebrow__icon {
+    font-size: 0.95rem;
+}
+
+.hero h1 {
+    margin: 20px 0 0;
+    font-weight: 400;
+    line-height: 0.98;
+    letter-spacing: -0.055em;
+}
+
+.hero h1 {
+    font-size: clamp(3.6rem, 6vw, 5.15rem);
+}
+
+.hero__lead,
+.library-card p,
+.mini-action-card p,
+.dictionary-item p {
+    color: #7783a7;
+    font-size: 1.08rem;
+    line-height: 1.72;
+}
+
+.hero__lead {
+    max-width: 62ch;
+    margin: 24px 0 0;
+}
+
+.library-card {
+    padding: 18px;
+    border: 1px solid rgba(208, 214, 234, 0.88);
+    border-radius: 24px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(249, 251, 255, 0.98) 100%);
+    box-shadow: 0 28px 64px rgba(93, 105, 146, 0.08);
+}
+
+.library-card__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.library-card__viewall {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    padding: 0 14px;
+    border-radius: 10px;
+    background: rgba(236, 240, 255, 0.95);
+    color: #4150c7;
+    font-weight: 700;
+}
+
+.library-card h2 {
+    margin: 18px 0 10px;
+    font-size: 2.1rem;
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.04em;
+}
+
+.library-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 22px;
+}
+
+.mini-action-card,
+.dictionary-item,
+.feature-card,
+.step-card {
+    border: 1px solid rgba(214, 220, 239, 0.92);
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.96);
+}
+
+.mini-action-card {
+    min-height: 164px;
+    padding: 18px;
+    background: rgba(239, 243, 255, 0.92);
+    display: block;
+}
+
+.mini-action-card--action {
+    width: 100%;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    display: inherit;
+}
+
+.mini-action-card p {
+    margin: 0;
+    font-size: 0.98rem;
+}
+
+.dictionary-list {
+    display: grid;
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.dictionary-item {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: 14px;
+    align-items: center;
+    padding: 24px;
+}
+
+.dictionary-item__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.dictionary-item h6 {
+    margin: 0;
+}
+
+.dictionary-item p {
+    margin: 4px 0 0;
+    font-size: 0.95rem;
+}
+
+.dictionary-item__state {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 30px;
+    padding: 0 12px;
+    border-radius: 999px;
+    background: rgba(240, 243, 255, 0.96);
+    color: #7a87aa;
+    font-size: 0.82rem;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.mud-svg-icon
+{
+    fill: #2c5fce;
+}
+
+@media (max-width: 1100px) {
+    .hero__grid {
+        grid-template-columns: 1fr;
+    }
+
+    .topbar__inner {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 12px 0;
+    }
+}
+
+@media (max-width: 760px) {
+    .shell {
+        width: min(100% - 28px, 1120px);
+    }
+
+    .section-block {
+        padding: 28px 0;
+    }
+
+    .hero {
+        padding-top: 24px;
+    }
+
+    .hero h1 {
+        max-width: none;
+        font-size: clamp(2.8rem, 13vw, 4.2rem);
+    }
+
+    .library-actions,
+    .dictionary-item {
+        grid-template-columns: 1fr;
+    }
+
+    .mini-action-card {
+        min-height: 0;
+    }
+}
